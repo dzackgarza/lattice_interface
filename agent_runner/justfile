@@ -1,11 +1,14 @@
 set shell := ["bash", "-cu"]
 
+[private]
 default: test
 
+[private]
 typecheck:
     uv run ruff check --fix src/
     uv run black src/
     uv run pyright
 
+[private]
 test: typecheck
     uv run pytest
